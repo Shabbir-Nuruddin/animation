@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankett S Kedia — Animated Outro (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e13;
+    --bg2: #0e141c;
+    --ink: #ece7db;
+    --dim: #9a958a;
+    --gold: #d4a24e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+
+  /* 1080x1920 stage, scaled to fit any window */
+  .stage {
+    position: absolute; top: 50%; left: 50%;
+    width: 1080px; height: 1920px;
+    transform-origin: center center;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 42%, var(--bg2) 0%, var(--bg) 70%);
+    overflow: hidden;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+  }
+
+  /* film grain */
+  .grain {
+    position: absolute; inset: -60%; opacity: 0.055; pointer-events: none; z-index: 40;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 8s steps(10) infinite;
+  }
+  @keyframes grain {
+    0%,100% { transform: translate(0,0); } 20% { transform: translate(-4%,5%); }
+    40% { transform: translate(5%,-3%); } 60% { transform: translate(-3%,-5%); }
+    80% { transform: translate(4%,3%); }
+  }
+
+  /* ---------- chart line intro ---------- */
+  .chart { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; z-index: 5; }
+  .chart path { fill: none; stroke: var(--gold); stroke-width: 6; stroke-linecap: round; }
+  .chart .dot { fill: var(--gold); }
+  .spark {
+    position: absolute; font-size: 44px; color: var(--gold); z-index: 6;
+    font-family: 'Fraunces', serif; opacity: 0;
+  }
+
+  /* ---------- portrait ---------- */
+  .portrait {
+    position: absolute; top: 300px; left: 50%; margin-left: -160px; transform: scale(0);
+    width: 320px; height: 320px; z-index: 10;
+  }
+  .portrait img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+    border-radius: 50%; display: block;
+    filter: saturate(0.95) contrast(1.03);
+  }
+  .portrait::after {
+    content: ''; position: absolute; inset: -14px; border-radius: 50%;
+    border: 3px solid var(--gold); opacity: 0.85;
+  }
+  .portrait::before {
+    content: ''; position: absolute; inset: -30px; border-radius: 50%;
+    border: 1px solid rgba(212, 162, 78, 0.35);
+  }
+
+  /* ---------- name lockup ---------- */
+  .lockup {
+    position: absolute; top: 700px; left: 0; right: 0; text-align: center; z-index: 10;
+  }
+  .eyebrow {
+    font-size: 25px; letter-spacing: 0.42em; color: var(--gold); font-weight: 700;
+    text-transform: uppercase; opacity: 0; margin-bottom: 30px;
+  }
+  .name {
+    font-family: 'Fraunces', serif; font-weight: 500; font-size: 96px; line-height: 1.02;
+    letter-spacing: 0.01em;
+  }
+  .name .line { display: block; overflow: hidden; }
+  .name .ch { display: inline-block; transform: translateY(130%) rotate(5deg); }
+  .name .mid { color: var(--gold); font-style: italic; }
+  .underline {
+    width: 0px; height: 5px; background: var(--gold); margin: 32px auto 0; border-radius: 3px;
+  }
+  .creds {
+    margin-top: 34px; font-size: 26px; letter-spacing: 0.24em; color: var(--dim);
+    text-transform: uppercase; opacity: 0;
+  }
+  .creds b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- CTA block ---------- */
+  .cta { position: absolute; top: 1240px; left: 0; right: 0; text-align: center; z-index: 10; }
+  .cta-q {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;
+    font-size: 50px; color: var(--dim); opacity: 0;
+  }
+  .cta-main {
+    margin-top: 28px; font-family: 'Fraunces', serif; font-weight: 600;
+    font-size: 88px; line-height: 1.04;
+  }
+  .cta-main .row { display: block; overflow: hidden; }
+  .cta-main .ch { display: inline-block; transform: translateY(125%); }
+  .cta-main .free { color: var(--ink); }
+  .cta-main .founders { color: var(--gold); }
+  .cta-how {
+    margin-top: 36px; font-size: 38px; color: var(--ink); font-weight: 400; opacity: 0;
+  }
+  .cta-how .word {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; color: var(--gold);
+    font-size: 44px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 16px; margin-top: 52px;
+    border: 3px solid var(--gold); border-radius: 999px;
+    padding: 24px 50px; font-size: 38px; font-weight: 700; letter-spacing: 0.02em;
+    opacity: 0; transform: scale(0.85);
+  }
+  .pill .dot2 { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); }
+
+  .foot {
+    position: absolute; bottom: 90px; left: 0; right: 0; text-align: center; z-index: 10;
+    font-size: 23px; letter-spacing: 0.34em; color: var(--dim); text-transform: uppercase;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="grain"></div>
+
+  <!-- rising revenue line -->
+  <svg class="chart" viewBox="0 0 1080 1920">
+    <path id="line" d="M -40 1500 L 180 1310 L 330 1400 L 520 1080 L 660 1170 L 900 760 L 1120 560"/>
+    <circle id="dot" class="dot" r="13" cx="-40" cy="1500"/>
+  </svg>
+  <div class="spark" id="s1">✦</div>
+  <div class="spark" id="s2">✦</div>
+  <div class="spark" id="s3">✦</div>
+
+  <!-- portrait -->
+  <div class="portrait" id="portrait"><img src="ankett.jpg" alt="Ankett S Kedia" onerror="this.parentElement.style.display='none'"></div>
+
+  <!-- name -->
+  <div class="lockup">
+    <div class="eyebrow" id="eyebrow">Go-To-Market Strategist</div>
+    <h1 class="name" id="name" aria-label="Ankett S Kedia">
+      <span class="line" data-split>ANKETT</span>
+      <span class="line"><span class="mid" data-split>S</span></span>
+      <span class="line" data-split>KEDIA</span>
+    </h1>
+    <div class="underline" id="underline"></div>
+    <div class="creds" id="creds"><b>SurveyMonkey</b> · <b>Gallup</b> · 13 countries · 20 years</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-q" id="ctaq">Building something right now?</div>
+    <div class="cta-main">
+      <span class="row"><span class="free" data-split>FREE 15-MIN CALL</span></span>
+      <span class="row"><span class="founders" data-split>FOR FOUNDERS</span></span>
+    </div>
+    <div class="cta-how" id="ctahow">Comment <span class="word">“CALL”</span> and I’ll send you the link</div>
+    <div class="pill" id="pill"><span class="dot2"></span>@ankettskedia</div>
+  </div>
+
+  <div class="foot" id="foot">Follow for daily business breakdowns</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ---------- fit 1080x1920 stage to window ---------- */
+const stage = document.getElementById('stage');
+function fit() {
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+fit(); addEventListener('resize', fit);
+setInterval(fit, 400); /* some embedded viewports never fire resize */
+
+/* ---------- split chars ---------- */
+document.querySelectorAll('[data-split]').forEach((el) => {
+  const text = el.textContent;
+  el.textContent = '';
+  [...text].forEach((c) => {
+    const s = document.createElement('span');
+    s.className = 'ch';
+    s.innerHTML = c === ' ' ? '&nbsp;' : c;
+    el.appendChild(s);
+  });
+});
+
+/* ---------- chart path setup ---------- */
+const line = document.getElementById('line');
+const dot = document.getElementById('dot');
+const L = line.getTotalLength();
+line.style.strokeDasharray = L;
+line.style.strokeDashoffset = L;
+
+const drawState = { p: 0 };
+
+/* ---------- master timeline ---------- */
+const tl = gsap.timeline({ paused: true });
+
+/* 1) revenue line draws up (0 - 1.4s) */
+tl.to(drawState, {
+  p: 1, duration: 1.35, ease: 'power2.inOut',
+  onUpdate: () => {
+    line.style.strokeDashoffset = L * (1 - drawState.p);
+    const pt = line.getPointAtLength(L * drawState.p);
+    dot.setAttribute('cx', pt.x);
+    dot.setAttribute('cy', pt.y);
+  },
+}, 0);
+
+/* sparkles pop where the line peaks */
+[['#s1', 505, 1055, 0.62], ['#s2', 880, 740, 1.05], ['#s3', 1010, 555, 1.3]].forEach(([sel, x, y, t]) => {
+  tl.set(sel, { x, y }, t)
+    .to(sel, { opacity: 1, scale: 1.5, rotate: 45, duration: 0.28, ease: 'back.out(3)' }, t)
+    .to(sel, { opacity: 0, scale: 0.6, duration: 0.5 }, t + 0.34);
+});
+
+/* line + dot fade as the name arrives */
+tl.to('.chart', { opacity: 0.14, duration: 0.7, ease: 'power2.out' }, 1.35);
+
+/* 2) portrait pops, then name rises (0.9 - 2.4s) */
+tl.to('#portrait', { scale: 1, duration: 0.7, ease: 'back.out(1.8)' }, 0.95);
+tl.to('.name .ch', {
+  y: 0, rotate: 0, duration: 0.95, ease: 'power4.out', stagger: 0.05,
+}, 1.2);
+
+/* underline sweeps (the revenue line "lands" under his name) */
+tl.to('#underline', { width: 560, duration: 0.7, ease: 'power3.inOut' }, 1.9);
+
+/* eyebrow + creds */
+tl.to('#eyebrow', { opacity: 1, y: 0, duration: 0.5 }, 2.1);
+tl.fromTo('#creds', { y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 2.35);
+
+/* 3) hold the lockup a beat, then CTA (3.4s ->) */
+tl.fromTo('#ctaq', { y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 3.5);
+tl.to('.cta-main .ch', {
+  y: 0, duration: 0.8, ease: 'power4.out', stagger: 0.022,
+}, 4.0);
+tl.fromTo('#ctahow', { y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 4.9);
+tl.to('#pill', { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(2.2)' }, 5.5);
+tl.fromTo('#foot', { y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 5.9);
+
+/* 4) idle life while holding (pulse + shimmer) so the hold never looks frozen */
+tl.to('.pill .dot2', { opacity: 0.25, duration: 0.9, repeat: -1, yoyo: true, ease: 'sine.inOut' }, 6.4);
+tl.to('#underline', { opacity: 0.55, duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }, 6.4);
+
+/* ---------- controls: autoplay, click or R to replay ---------- */
+function play() { tl.pause(0); requestAnimationFrame(() => tl.play(0)); }
+addEventListener('click', play);
+addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r') play(); });
+/* small delay so fonts land before first play */
+document.fonts ? document.fonts.ready.then(() => setTimeout(play, 250)) : setTimeout(play, 600);
+</script>
+</body>
+</html>
